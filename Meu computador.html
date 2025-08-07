@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Guia-PC</title>
+  <link rel="stylesheet" href="botao.css">
+  <style>
+    .imagem-com-botao {
+      position: relative;
+      display: inline-block;
+    }
+
+    .imagem-com-botao img.bg {
+      width: 500px;
+      height: auto;
+      display: block;
+    }
+
+    .destaque {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-peca {
+      position: absolute;
+      background-color: transparent;
+      border: none;
+      width: 200px;
+      height: 60px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .btn-peca:hover + .destaque {
+      display: block;
+    }
+
+    /* Área do gabinete de frente */
+    #gabinete-container {
+      position: relative;
+      width: 400px;
+      margin-top: 20px;
+    }
+
+    #gabinete-img {
+      width: 100%;
+      display: block;
+    }
+
+    #botao-poder {
+      position: absolute;
+      top: 85%;  /* ajuste fino para encaixar no botão da imagem */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background-color: red;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    #monitor {
+      width: 500px;
+      display: block;
+      margin-top: 20px;
+    }
+
+    #monitor-content {
+      position: absolute;
+      top: 25%; /* ajuste conforme a imagem */
+      left: 18%;
+      width: 64%;
+      height: 45%;
+      display: none;
+      z-index: 1;
+    }
+
+    #monitor-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+  </style>
+</head>
+<body style="background-color: cadetblue;">
+
+  <!-- Parte interna do gabinete com os componentes clicáveis -->
+  <div class="imagem-com-botao">
+    <img src="gabinete.png" class="bg" alt="Gabinete">
+    <!-- botão componentes -->
+    <a href="placa-de-video.html" class="btn-peca" style="top: 255px; left: 50px; width: 230px; height: 35px;"></a>
+    <img src="Sem título.png" class="destaque" style="top: 255px; left: 50px; width: 230px; height: 35px;">
+
+    <a href="processador.html" class="btn-peca" style="top: 130px; left: 107px; width: 75px; height: 75px;"></a>
+    <img src="Processador.png" class="destaque" style="top: 130px; left: 107px; width: 75px; height: 75px;">
+
+    <a href="memoria ram.html" class="btn-peca" style="top: 110px; left: 180px; width: 32px; height: 125px;"></a>
+    <img src="memoria ram.png" class="destaque" style="top: 110px; left: 180px; width: 32px; height: 125px;">
+
+    <a href="fonte.html" class="btn-peca" style="top: 370px; left: 57px; width: 110px; height: 75px;"></a>
+    <img src="Fonte.png" class="destaque" style="top: 370px; left: 57px; width: 110px; height: 75px;">
+  </div>
+
+  <!-- Monitor -->
+  <div style="position: relative;">
+    <img id="monitor" src="monitor-desligado.png" alt="Monitor">
+    <div id="monitor-content">
+    </div>
+  </div>
+
+  <!-- Gabinete de frente com botão -->
+  <div id="gabinete-container">
+    <img id="gabinete-img" src="frente gabinete.png" alt="Gabinete com botão frontal">
+    <button id="botao-power" onclick="alternarPC()"></button>
+  </div>
+
+  <!-- Áudios -->
+  <audio id="somLigando" src="start.mp3"></audio>
+  <audio id="somDesligando" src="error.mp3"></audio>
+
+  <h1 style="color: white;">Tudo sobre PC</h1>
+
+
+
+  <script src="js.js"></script>
+</body>
+</html>
